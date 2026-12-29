@@ -9,10 +9,10 @@ You:    Run /bin/ls -l /etc/apt. Which files does it open, and how does it sort?
 
 Agent:  spawn → hook file preset, opendir, readdir, strcoll → resume → events
 
-        fopen    "/etc/nsswitch.conf"            → 0xaaaad889d2a0   from libc.so.6+0x10f024
-        fopen    "/usr/share/locale/locale.alias" → 0, errno 2      from libc.so.6+0x39604
-        opendir                                  → 0xaaaad88a50c0   from ls+0xfc94
-        strcoll  "apt.conf.d", "preferences.d"   → -120             from ls+0x7d30
+        fopen    "/etc/nsswitch.conf"              → 0xaaaad889d2a0  from libc.so.6+0x10f024
+        fopen    "/usr/share/locale/locale.alias"  → 0, errno 2      from libc.so.6+0x39604
+        opendir                                    → 0xaaaad88a50c0  from ls+0xfc94
+        strcoll  "apt.conf.d", "preferences.d"     → -120            from ls+0x7d30
         output   "total 28\ndrwxr-xr-x 2 root root 4096 Dec 14 17:07 apt.conf.d\n..."
 ```
 
@@ -42,9 +42,9 @@ Hook presets: `file` `network` `process` `memory` `loader` `tls` `strings`.
 Needs Linux with glibc, on x86-64 or arm64, Python 3.11+ and `strace` (for the syscall tools). On Ubuntu:
 
 ```bash
-sudo apt install python3-venv strace
+sudo apt install git python3-venv strace
 python3 -m venv ~/frida-mcp
-~/frida-mcp/bin/pip install ./frida_linux_mcp-0.1.0-py3-none-any.whl
+~/frida-mcp/bin/pip install git+https://github.com/curvefive/frida-linux-mcp
 claude mcp add frida-linux -- ~/frida-mcp/bin/frida-linux-mcp
 ```
 
@@ -111,6 +111,7 @@ In Docker, start the container with `--cap-add SYS_PTRACE`. The server must run 
 The tests start and trace real processes. They need Linux, gcc, strace and openssl, and root when `ptrace_scope` is 1.
 
 ```bash
+git clone https://github.com/curvefive/frida-linux-mcp && cd frida-linux-mcp
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 sudo .venv/bin/pytest
 ```
